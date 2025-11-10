@@ -1,16 +1,12 @@
-import { Button, HStack, Image, Text } from '@chakra-ui/react';
+import { HStack, Image } from '@chakra-ui/react';
 import optionStop from '../assets/option-stop.webp';
-import { useColorMode } from './ui/color-mode';
+import ColorModeSwitch from './ColorModeSwitch';
 
 const NavBar = () => {
-	const { toggleColorMode } = useColorMode();
 	return (
-		<HStack>
+		<HStack justifyContent={'space-between'} padding={'20px'}>
 			<Image boxSize={'60px'} src={optionStop} />
-			<Text>NavBar</Text>
-			<Button variant={'outline'} onClick={toggleColorMode}>
-				Toggle
-			</Button>
+			<ColorModeSwitch />
 		</HStack>
 	);
 };

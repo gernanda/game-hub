@@ -16,14 +16,11 @@ const App = () => {
 
 				<GridItem
 					display={{ base: 'none', md: 'block', lg: 'block' }}
-					area={'aside'}
-					bg={'gold'}>
+					area={'aside'}>
 					Aside
 				</GridItem>
 
-				<GridItem area={'main'} bg={'dodgerblue'}>
-					Main
-				</GridItem>
+				<GridItem area={'main'}>Main</GridItem>
 			</Grid>
 		</>
 	);
