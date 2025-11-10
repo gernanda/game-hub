@@ -1,27 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import apiClient from '@/services/apiClient';
 import { Text } from '@chakra-ui/react';
-
-interface Game {
-	id: number;
-	name: string;
-}
-
-interface FetchGamesResponse {
-	count: number;
-	results: Game[];
-}
+import UseGames from '@/hooks/useGames';
 
 const GameGrid = () => {
-	const [games, setGames] = useState<Game[]>([]);
-	const [error, setError] = useState('');
+	const { games, error } = UseGames();
 
-	useEffect(() => {
-		apiClient
-			.get<FetchGamesResponse>('/games')
-			.then((r) => setGames(r.data.results))
-			.catch((er) => setError(er.message));
-	});
 	return (
 		<>
 			{error && <Text>{error}</Text>}
