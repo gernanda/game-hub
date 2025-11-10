@@ -1,5 +1,6 @@
 import { Game } from '@/hooks/useGames';
-import { Card, CardBody, Heading, Image } from '@chakra-ui/react';
+import { Card, CardBody, Heading, Image, Text } from '@chakra-ui/react';
+import PlatformIconsList from './PlatformIconsList';
 
 const GameCard = ({ game }: { game: Game }) => {
 	return (
@@ -7,6 +8,9 @@ const GameCard = ({ game }: { game: Game }) => {
 			<Image src={game.background_image} />
 			<CardBody>
 				<Heading fontSize={'1xl'}>{game.name}</Heading>
+				<PlatformIconsList
+					platforms={game.parent_platforms.map((p) => p.platform)}
+				/>
 			</CardBody>
 		</Card.Root>
 	);
