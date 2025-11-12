@@ -6,7 +6,7 @@ import getCroppedImageUrl from '@/services/imageUrl';
 
 const GameCard = ({ game }: { game: Game }) => {
 	return (
-		<Card.Root borderRadius={10} overflow={'hidden'}>
+		<Card.Root>
 			<Image src={getCroppedImageUrl(game.background_image)} />
 			<CardBody>
 				<Heading fontSize={'1xl'}>{game.name}</Heading>
