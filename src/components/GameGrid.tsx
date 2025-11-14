@@ -5,7 +5,7 @@ import GameCardSkeleton from './GameCardSkeleton';
 import GameCardContainer from './GameCardContainer';
 
 const GameGrid = () => {
-	const { games, error, isLoading } = UseGames();
+	const { data, error, isLoading } = UseGames();
 	const skeletons = [1, 2, 3, 4, 5, 6];
 
 	return (
@@ -18,7 +18,7 @@ const GameGrid = () => {
 							<GameCardSkeleton key={s} />
 						</GameCardContainer>
 					))}
-				{games.map((g) => (
+				{data.map((g) => (
 					<GameCardContainer>
 						<GameCard key={g.id} game={g} />
 					</GameCardContainer>

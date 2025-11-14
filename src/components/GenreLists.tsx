@@ -1,12 +1,11 @@
 import useGenre from '@/hooks/useGenre';
 
 const GenreLists = () => {
-	const { genre, setGenre, error, setError, isLoading, setLoading } =
-		useGenre();
+	const { data } = useGenre();
 
 	return (
 		<ul>
-			{genre.map((g) => (
+			{data.map((g) => (
 				<li key={g.id}>{g.name}</li>
 			))}
 		</ul>
