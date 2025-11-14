@@ -11,6 +11,11 @@ const App = () => {
 					base: '"nav" "main"',
 					md: '"nav nav" "aside main"',
 					lg: `"nav nav" "aside main"`,
+				}}
+				templateColumns={{
+					base: '1fr',
+					md: '200px 1fr',
+					lg: '200px 1fr',
 				}}>
 				<GridItem area={'nav'}>
 					<NavBar />
@@ -18,7 +23,8 @@ const App = () => {
 
 				<GridItem
 					display={{ base: 'none', md: 'block', lg: 'block' }}
-					area={'aside'}>
+					area={'aside'}
+					paddingX={5}>
 					<GenreLists />
 				</GridItem>
 
