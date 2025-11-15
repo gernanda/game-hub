@@ -12,9 +12,10 @@ import {
 
 interface Props {
 	onSelectedGenre: (genre: Genre) => void;
+	selectedGenre: Genre | null;
 }
 
-const GenreLists = ({ onSelectedGenre }: Props) => {
+const GenreLists = ({ onSelectedGenre, selectedGenre }: Props) => {
 	const { data, isLoading, error } = useGenre();
 
 	return (
@@ -30,7 +31,10 @@ const GenreLists = ({ onSelectedGenre }: Props) => {
 								borderRadius={8}
 								src={getCroppedImageUrl(g.image_background)}
 							/>
-							<Button variant="ghost" onClick={() => onSelectedGenre(g)}>
+							<Button
+								variant="ghost"
+								onClick={() => onSelectedGenre(g)}
+								fontWeight={g.name === selectedGenre?.name ? 1 : 0}>
 								{g.name}
 							</Button>
 						</HStack>

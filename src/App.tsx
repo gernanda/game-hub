@@ -8,7 +8,7 @@ import { Genre } from './hooks/useGenre';
 const App = () => {
 	const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
 
-	const handleSelectedGenre = (g: Genre) => {
+	const handleonSelectedGenre = (g: Genre) => {
 		setSelectedGenre(g);
 	};
 
@@ -33,7 +33,10 @@ const App = () => {
 					display={{ base: 'none', md: 'block', lg: 'block' }}
 					area={'aside'}
 					paddingX={5}>
-					<GenreLists onSelectedGenre={handleSelectedGenre} />
+					<GenreLists
+						onSelectedGenre={handleonSelectedGenre}
+						selectedGenre={selectedGenre}
+					/>
 				</GridItem>
 
 				<GridItem area={'main'}>
