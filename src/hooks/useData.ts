@@ -1,5 +1,5 @@
 import apiClient from '@/services/apiClient';
-import { CanceledError } from 'axios';
+import { AxiosRequestConfig, CanceledError } from 'axios';
 import { useEffect, useState } from 'react';
 
 interface fetchResponse<T> {
@@ -7,30 +7,40 @@ interface fetchResponse<T> {
 	results: T[];
 }
 
-const useData = <T>(endpoint: string) => {
+const useData = <T>(
+	endpoint: string,
+	requestConfig?: AxiosRequestConfig,
+	deps?: any[]
+) => {
 	const [data, setData] = useState<T[]>([]);
 	const [error, setError] = useState('');
 	const [isLoading, setLoading] = useState(false);
 
-	useEffect(() => {
-		const controller = new AbortController();
+	useEffect(
+		() => {
+			const controller = new AbortController();
 
-		setLoading(true);
+			setLoading(true);
 
-		apiClient
-			.get<fetchResponse<T>>(endpoint, { signal: controller.signal })
-			.then((r) => {
-				setData(r.data.results);
-				setLoading(false);
-			})
-			.catch((er) => {
-				if (er instanceof CanceledError) return;
-				setError(er.message);
-				setLoading(false);
-			});
+			apiClient
+				.get<fetchResponse<T>>(endpoint, {
+					signal: controller.signal,
+					...requestConfig,
+				})
+				.then((r) => {
+					setData(r.data.results);
+					setLoading(false);
+				})
+				.catch((er) => {
+					if (er instanceof CanceledError) return;
+					setError(er.message);
+					setLoading(false);
+				});
 
-		return () => controller.abort();
-	}, []);
+			return () => controller.abort();
+		},
+		deps ? [...deps] : []
+	);
 
 	return { data, error, setData, setError, isLoading, setLoading };
 };

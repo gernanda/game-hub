@@ -1,7 +1,5 @@
-import apiClient from '@/services/apiClient';
-import { CanceledError } from 'axios';
-import { useEffect, useState } from 'react';
 import useData from './useData';
+import { Genre } from './useGenre';
 
 export interface Platform {
 	id: number;
@@ -17,6 +15,7 @@ export interface Game {
 	metacritic: number;
 }
 
-const UseGames = () => useData<Game>('/games');
+const UseGames = (genre: Genre | null) =>
+	useData<Game>('/games', { params: { genres: genre?.id } }, [genre?.id]);
 
 export default UseGames;

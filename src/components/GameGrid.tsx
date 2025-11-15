@@ -3,9 +3,14 @@ import UseGames from '@/hooks/useGames';
 import GameCard from './GameCard';
 import GameCardSkeleton from './GameCardSkeleton';
 import GameCardContainer from './GameCardContainer';
+import { Genre } from '@/hooks/useGenre';
 
-const GameGrid = () => {
-	const { data, error, isLoading } = UseGames();
+interface Props {
+	selectedGenre: Genre | null;
+}
+
+const GameGrid = ({ selectedGenre }: Props) => {
+	const { data, error, isLoading } = UseGames(selectedGenre);
 	const skeletons = [1, 2, 3, 4, 5, 6];
 
 	return (
@@ -14,13 +19,13 @@ const GameGrid = () => {
 			<SimpleGrid columns={{ sm: 1, md: 2, lg: 3 }} padding={'10px'} gap={3}>
 				{isLoading &&
 					skeletons.map((s) => (
-						<GameCardContainer>
-							<GameCardSkeleton key={s} />
+						<GameCardContainer key={s}>
+							<GameCardSkeleton />
 						</GameCardContainer>
 					))}
 				{data.map((g) => (
-					<GameCardContainer>
-						<GameCard key={g.id} game={g} />
+					<GameCardContainer key={g.id}>
+						<GameCard game={g} />
 					</GameCardContainer>
 				))}
 			</SimpleGrid>
