@@ -15,7 +15,11 @@ export interface Game {
 	metacritic: number;
 }
 
-const UseGames = (genre: Genre | null) =>
-	useData<Game>('/games', { params: { genres: genre?.id } }, [genre?.id]);
+const UseGames = (genre: Genre | null, platform: Platform | null) =>
+	useData<Game>(
+		'/games',
+		{ params: { genres: genre?.id, platform: platform?.id } },
+		[genre?.id, platform?.id]
+	);
 
 export default UseGames;
