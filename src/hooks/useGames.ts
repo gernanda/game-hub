@@ -1,3 +1,4 @@
+import { GameQuery } from '@/App';
 import useData from './useData';
 import { Genre } from './useGenre';
 
@@ -15,11 +16,16 @@ export interface Game {
 	metacritic: number;
 }
 
-const UseGames = (genre: Genre | null, platform: Platform | null) =>
+const UseGames = (gameQuery: GameQuery) =>
 	useData<Game>(
 		'/games',
-		{ params: { genres: genre?.id, platform: platform?.id } },
-		[genre?.id, platform?.id]
+		{
+			params: {
+				genres: gameQuery.genre?.id,
+				platforms: gameQuery.platform?.id,
+			},
+		},
+		[gameQuery]
 	);
 
 export default UseGames;
