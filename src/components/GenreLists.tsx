@@ -5,9 +5,9 @@ import {
 	Image,
 	Text,
 	List,
-	ListItem,
 	Spinner,
 	Button,
+	Heading,
 } from '@chakra-ui/react';
 
 interface Props {
@@ -20,6 +20,7 @@ const GenreLists = ({ onSelectedGenre, selectedGenre }: Props) => {
 
 	return (
 		<>
+			<Heading>Genres</Heading>
 			{isLoading && <Spinner />}
 			{error && <Text>{error}</Text>}
 			<List.Root>
@@ -29,10 +30,15 @@ const GenreLists = ({ onSelectedGenre, selectedGenre }: Props) => {
 							<Image
 								boxSize={'32px'}
 								borderRadius={8}
+								objectFit={'cover'}
 								src={getCroppedImageUrl(g.image_background)}
 							/>
 							<Button
 								variant="ghost"
+								whiteSpace={'normal'}
+								width={'100%'}
+								justifyContent={'flex-start'}
+								textAlign={'left'}
 								onClick={() => onSelectedGenre(g)}
 								fontWeight={g.name === selectedGenre?.name ? 1 : 0}>
 								{g.name}

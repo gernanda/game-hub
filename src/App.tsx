@@ -60,7 +60,7 @@ const App = () => {
 					/>
 				</GridItem>
 
-				<GridItem area={'main'}>
+				<GridItem area={'main'} paddingX={4}>
 					<Box marginX={2}>
 						<GameHeading gameQuery={gameQuery} />
 						<HStack marginY={3}>
