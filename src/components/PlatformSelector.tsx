@@ -15,7 +15,7 @@ const PlatformSelector = ({ onselectPlatfrom, selectedPlatform }: Props) => {
 		<>
 			{error && <Text>{error}</Text>}
 			<Menu.Root>
-				<Menu.Trigger as={Button} bg="gray.800" color="white" marginX="0.6rem">
+				<Menu.Trigger as={Button} bg="gray.800" color="white">
 					<BsChevronDown style={{ marginRight: '0.5rem' }} />
 					{selectedPlatform?.name || 'Platforms'}
 				</Menu.Trigger>

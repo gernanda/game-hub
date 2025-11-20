@@ -1,4 +1,4 @@
-import { Grid, GridItem, HStack } from '@chakra-ui/react';
+import { Box, Grid, GridItem, HStack } from '@chakra-ui/react';
 import NavBar from './components/NavBar';
 import GameGrid from './components/GameGrid';
 import GenreLists from './components/GenreLists';
@@ -7,6 +7,7 @@ import { Genre } from './hooks/useGenre';
 import PlatformSelector from './components/PlatformSelector';
 import { Platform } from './hooks/useGames';
 import SortSelector from './components/SortSelector';
+import GameHeading from './components/GameHeading';
 
 export interface GameQuery {
 	genre: Genre | null;
@@ -60,16 +61,19 @@ const App = () => {
 				</GridItem>
 
 				<GridItem area={'main'}>
-					<HStack>
-						<PlatformSelector
-							selectedPlatform={gameQuery.platform}
-							onselectPlatfrom={handleSelectedPlatform}
-						/>
-						<SortSelector
-							sortlabel={gameQuery.sort}
-							onselectSort={handleSelectedSort}
-						/>
-					</HStack>
+					<Box marginX={2}>
+						<GameHeading gameQuery={gameQuery} />
+						<HStack marginY={3}>
+							<PlatformSelector
+								selectedPlatform={gameQuery.platform}
+								onselectPlatfrom={handleSelectedPlatform}
+							/>
+							<SortSelector
+								sortlabel={gameQuery.sort}
+								onselectSort={handleSelectedSort}
+							/>
+						</HStack>
+					</Box>
 					<GameGrid gameQuery={gameQuery} />
 				</GridItem>
 			</Grid>
