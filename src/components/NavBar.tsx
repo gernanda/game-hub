@@ -3,11 +3,15 @@ import optionStop from '../assets/option-stop.webp';
 import ColorModeSwitch from './ColorModeSwitch';
 import SearchInput from './SearchInput';
 
-const NavBar = () => {
+interface Props {
+	onSearch: (search: string) => void;
+}
+
+const NavBar = ({ onSearch }: Props) => {
 	return (
 		<HStack padding={'20px'}>
 			<Image boxSize={'60px'} src={optionStop} />
-			<SearchInput />
+			<SearchInput onSearch={onSearch} />
 			<ColorModeSwitch />
 		</HStack>
 	);

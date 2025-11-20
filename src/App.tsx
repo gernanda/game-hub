@@ -12,6 +12,7 @@ export interface GameQuery {
 	genre: Genre | null;
 	platform: Platform | null;
 	sort: string;
+	searchText: string;
 }
 
 const App = () => {
@@ -43,7 +44,9 @@ const App = () => {
 					lg: '200px 1fr',
 				}}>
 				<GridItem area={'nav'}>
-					<NavBar />
+					<NavBar
+						onSearch={(s) => setGameQuery({ ...gameQuery, searchText: s })}
+					/>
 				</GridItem>
 
 				<GridItem
