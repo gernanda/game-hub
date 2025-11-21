@@ -3,6 +3,7 @@ import { Card, CardBody, Heading, HStack, Image, Text } from '@chakra-ui/react';
 import PlatformIconsList from './PlatformIconsList';
 import CriticScore from './CriticScore';
 import getCroppedImageUrl from '@/services/imageUrl';
+import Emoji from './Emoji';
 
 const GameCard = ({ game }: { game: Game }) => {
 	return (
@@ -15,7 +16,9 @@ const GameCard = ({ game }: { game: Game }) => {
 					/>
 					<CriticScore score={game.metacritic} />
 				</HStack>
-				<Heading fontSize={'1xl'}>{game.name}</Heading>
+				<Heading fontSize={'1xl'}>
+					{game.name} <Emoji rating={game.rating_top} />
+				</Heading>
 			</CardBody>
 		</Card.Root>
 	);
